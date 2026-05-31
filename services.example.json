@@ -1,0 +1,16 @@
+{
+  "services": [
+    {
+      "name": "Example API",
+      "url": "https://example.com",
+      "description": "Public marketing site and API gateway.",
+      "timeoutMs": 5000,
+      "degradedThresholdMs": 1000
+    },
+    {
+      "name": "Docs",
+      "url": "https://example.org",
+      "description": "Documentation site."
+    }
+  ]
+}
