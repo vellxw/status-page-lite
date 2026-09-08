@@ -11,6 +11,12 @@ on a paid monitoring platform.
 
 ![Status Page Lite screenshot](docs/screenshot.png)
 
+## Verification evidence
+
+This is a personal portfolio project. [CI run 26727320490](https://github.com/vellxw/status-page-lite/actions/runs/26727320490) passed lint, type checking, unit/integration tests, build, and a browser smoke test against the compiled app at commit [`2bdd249`](https://github.com/vellxw/status-page-lite/commit/2bdd249e1fbc0123006679a8ab87d52b99e57d30).
+
+The commands below match the repository scripts. The documentation review on 2026-09-08 did not rerun the application or tests. The screenshot is an existing demo asset, not evidence of a client deployment. Checks run once per CLI invocation; recurring monitoring requires the scheduler described below.
+
 ## Why
 
 If you run a few services, you want a simple answer to four questions:
@@ -39,8 +45,8 @@ external monitoring APIs, no accounts, no background queue infrastructure.
 - TypeScript on Node.js 20+.
 - [Fastify](https://fastify.dev/) for the HTTP server with server-rendered HTML.
 - [`node-sqlite3-wasm`](https://github.com/tndrle/node-sqlite3-wasm) for
-  persistence — a pure-WASM SQLite build that needs no native compiler, so
-  `npm install` is reliable on any machine and in CI.
+  persistence — a pure-WASM SQLite build that needs no native compiler, avoiding
+  a native SQLite compilation step during installation.
 - [Vitest](https://vitest.dev/) for unit and integration tests.
 - [Playwright](https://playwright.dev/) for the browser smoke test.
 
@@ -57,9 +63,9 @@ external monitoring APIs, no accounts, no background queue infrastructure.
 Requires Node.js 20.10 or newer.
 
 ```bash
-git clone https://github.com/your-org/status-page-lite.git
+git clone https://github.com/vellxw/status-page-lite.git
 cd status-page-lite
-npm install
+npm ci
 ```
 
 ## Configure
